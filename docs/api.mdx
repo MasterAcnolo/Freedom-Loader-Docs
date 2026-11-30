@@ -4,7 +4,15 @@ sidebar_position: 8
 
 # Local HTTP API
 
-Freedom Loader exposes a local HTTP API while the desktop application is running. The server listens on `127.0.0.1:8787`; requests are intended for integrations on the same computer, not for other devices on the network. The `/` page is the Electron interface and is not an API endpoint.
+Freedom Loader exposes a local HTTP API while running in either desktop or headless mode. The server listens on `127.0.0.1:8787`; requests are intended for integrations on the same computer, not for other devices on the network. The `/` page is the Electron interface and is not an API endpoint.
+
+## Run without the desktop interface
+
+The same API and download engine can run in a separate Node.js process, without opening Electron or the system tray. From a development checkout, run `npm run start:headless` in the `Freedom-Loader` project. The service remains active until `Ctrl+C` or `SIGTERM`; check readiness with `curl http://127.0.0.1:8787/health`.
+
+The installed Windows and Linux packages include a Node runtime and a launcher in the application's `resources/headless` directory. Headless mode keeps the same API routes and SSE events, uses the desktop application's user configuration/data locations, and does not display desktop notifications or start UI-only services. From source, yt-dlp, FFmpeg and Deno must be present in `resources/binaries` for the current platform. Run either the desktop app or headless service for a given port, not both at once.
+
+The default port remains `8787`; set `FREEDOM_LOADER_PORT` to use another local port.
 
 The canonical [OpenAPI 3.1 specification](https://raw.githubusercontent.com/MasterAcnolo/Freedom-Loader/main/openapi.yaml) is maintained in the [main Freedom Loader application repository](https://github.com/MasterAcnolo/Freedom-Loader/blob/main/openapi.yaml). [Browse it in Swagger Editor](https://editor.swagger.io/?url=https%3A%2F%2Fraw.githubusercontent.com%2FMasterAcnolo%2FFreedom-Loader%2Fmain%2Fopenapi.yaml). This page provides usage guidance for the same endpoints.
 
