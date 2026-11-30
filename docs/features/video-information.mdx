@@ -25,6 +25,12 @@ The information service requests a single JSON response from yt-dlp and uses Den
 
 The normalized video information includes its title, page URL, thumbnail, duration, channel/uploader, approximate file size, upload date, and other metadata when the source provides it. Some fields are absent on some sites, so a preview may show unknown or incomplete values.
 
+### Nerd Info Display
+
+The optional **Nerd Info Display** setting (off by default) adds a technical metadata panel below the regular single-video preview. It shows available yt-dlp fields such as the selected format description and format ID, container, resolution, frame rate, video/audio codecs and bitrates, sample rate, audio channels, file size, dynamic range, and transfer protocol. The panel omits fields the source does not provide.
+
+The **Format** value is yt-dlp's human-readable description of the selected media format. It can describe a single stream or a combination of separate video and audio streams. **Format ID** is yt-dlp's identifier for the selected format(s); neither value is necessarily a codec name. The codec fields show the video and audio codecs separately when available.
+
 ## Playlist preview
 
 Playlist results include the playlist title, uploader/channel, entry count, and a simplified list of entries. For entries that provide a video ID, the interface creates a YouTube watch URL; otherwise it uses the entry URL supplied by yt-dlp.

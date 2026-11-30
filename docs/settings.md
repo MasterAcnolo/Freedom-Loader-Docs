@@ -23,6 +23,7 @@ Open Settings with the gear button on the main screen. Changes are saved automat
 |---|---:|---|
 | System Tray | Off | Minimize the application to the system tray when closing its window. |
 | Auto Fetch Info | On | Fetch media information when a URL is entered. |
+| Nerd Info Display | Off | Show available technical details in the single-video preview, including format, codecs, bitrates, resolution, frame rate, audio properties, and protocol. Missing fields are omitted because availability depends on the source. |
 | Add Metadata | On | Include metadata in downloaded files. |
 | Add Thumbnail | On | Include thumbnails in downloaded files. |
 | Custom Codec | H.264 | Choose the preferred video codec: H.264, AV1, AV01, VP9.2, VP9, H.265, or Theora. |
