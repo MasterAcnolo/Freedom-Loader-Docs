@@ -26,7 +26,7 @@ flowchart LR
 
 The main process waits for Electron to be ready, then prepares the application in stages. It checks packaged native dependencies, may start the yt-dlp updater, starts the local Express server, registers IPC handlers, loads themes, and creates the main window. The splash screen reports progress during this startup sequence. The window is shown only after the local page has loaded.
 
-Express binds to `127.0.0.1:8787` and serves the files in `public/`. The `BrowserWindow` loads that local page. This means the interface is delivered as a web page, but the web page is still part of the desktop application running on the user's computer.
+Express binds to `127.0.0.1:8788` by default in the desktop app and serves the files in `public/`. The `BrowserWindow` loads that local page. This means the interface is delivered as a web page, but the web page is still part of the desktop application running on the user's computer. Headless mode uses port `8787` by default so it can run alongside the desktop app.
 
 ## How the interface asks the app to do work
 

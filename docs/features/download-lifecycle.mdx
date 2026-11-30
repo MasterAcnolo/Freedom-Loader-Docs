@@ -63,7 +63,7 @@ The initial `snapshot` contains the job's current `status` and a `latest` object
 
 The HTTP body requires `source` (the integration name) and `url`. It may also include `audioOnly`, `quality`, `codec`, `outputFolder` (or `savePath`), and `playlistTitle`. Invalid required values are rejected before acceptance. Only one yt-dlp download can run at a time; a request received while one is already active still gets an accepted job ID, and its event stream ends with a `failed` event whose code is `DOWNLOAD_IN_PROGRESS`. `POST /download/cancel` stops the active yt-dlp process; disconnecting from an SSE stream only removes that client and does not cancel the download.
 
-Recent completed and failed job snapshots are retained in memory (up to 20 jobs), so clients that connect just after completion can still read the final snapshot. An unknown or expired ID returns `404 DOWNLOAD_NOT_FOUND`. For endpoint schemas and examples, see the [Local HTTP API](../api) guide or open Swagger UI at `http://localhost:8787/api` while the app is running.
+Recent completed and failed job snapshots are retained in memory (up to 20 jobs), so clients that connect just after completion can still read the final snapshot. An unknown or expired ID returns `404 DOWNLOAD_NOT_FOUND`. For endpoint schemas and examples, see the [Local HTTP API](../api) guide or open Swagger UI at `http://localhost:8788/api` in the desktop app or `http://localhost:8787/api` in headless mode.
 
 ## 2. yt-dlp does the media work
 

@@ -97,7 +97,7 @@ Useful development commands:
 | `npm run electron:debug` | Enable Electron, Wayland, and stack-dump diagnostics on Linux. |
 | `npm run dev` | Restart Electron when watched app, server, or configuration files change. |
 
-The app's local Express server binds to `127.0.0.1:8787`. If startup fails, check that this port is available, all four binaries are present and executable, and the logs contain no missing-library or permission errors.
+The desktop app's local Express server binds to `127.0.0.1:8788` by default; headless mode uses `127.0.0.1:8787`. If startup fails, check that the relevant port is available, all four binaries are present and executable, and the logs contain no missing-library or permission errors.
 
 ## Test and lint
 
